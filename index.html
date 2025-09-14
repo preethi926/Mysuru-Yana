@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mysuru Yāna</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f4f4;
+    }
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: url('https://upload.wikimedia.org/wikipedia/commons/7/7a/Mysuru_City_Bus.jpg') no-repeat center center/cover;
+    }
+    .login-box {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 30px;
+      border-radius: 15px;
+      width: 340px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .login-box h2 {
+      margin-bottom: 15px;
+      color: #2c3e50;
+    }
+    .login-box p {
+      margin-bottom: 20px;
+    }
+    .login-box input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    .btn {
+      background: #27ae60;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .dashboard {
+      display: none;
+      padding: 20px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .search-box input {
+      padding: 10px;
+      width: 70%;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    .search-results {
+      background: url('https://upload.wikimedia.org/wikipedia/commons/7/7a/Mysuru_City_Bus.jpg') no-repeat center center/cover;
+      padding: 20px;
+      border-radius: 12px;
+      color: white;
+      font-weight: bold;
+    }
+    .result-section {
+      margin: 15px 0;
+      padding: 15px;
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container" id="loginPage">
+  <div class="login-box">
+    <h2>Namaskara Mysuru 👋</h2>
+    <p>Welcome to <b>Mysuru Yāna</b></p>
+    <input type="text" id="name" placeholder="Enter Your Name">
+    <input type="text" id="email" placeholder="Enter Email">
+    <input type="text" id="phone" placeholder="Enter Phone Number">
+    <button class="btn" onclick="login()">Login</button>
+  </div>
+</div>
+
+<div class="dashboard" id="dashboard">
+  <div class="topbar">
+    <div class="search-box">
+      <input type="text" id="routeInput" placeholder="Search bus route or place...">
+      <button class="btn" onclick="searchRoute()">Search</button>
+    </div>
+    <div class="account">👤</div>
+  </div>
+  <h2>Your Current Location: Mysuru City Bus Stand</h2>
+  <div id="results"></div>
+</div>
+
+<script>
+  function login() {
+    const name = document.getElementById('name').value;
+    if(name.trim() === ""){
+      alert("Please enter your name to continue");
+      return;
+    }
+    document.getElementById('loginPage').style.display = 'none';
+    document.getElementById('dashboard').style.display = 'block';
+  }
+
+  function searchRoute() {
+    let route = document.getElementById('routeInput').value;
+    if(route === '') route = "K.R. Market to Infosys Campus";
+
+    document.getElementById('results').innerHTML = `
+      <div class="search-results">
+        <div class="result-section">🛣️ Your searched route: <b>${route}</b></div>
+        <div class="result-section">🚌 Bus Number: <b>96C</b></div>
+        <div class="result-section">⏳ Arrival Time: <b>15 min</b></div>
+        <div class="result-section">📍 Currently 3 km away</div>
+        <button class="btn" onclick="searchAnother()">Search Another Route</button>
+      </div>
+    `;
+  }
+
+  function searchAnother() {
+    document.getElementById('routeInput').value = '';
+    document.getElementById('results').innerHTML = '';
+  }
+</script>
+
+</body>
+</html>
